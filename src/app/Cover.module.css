@@ -178,7 +178,7 @@
 .thumbs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: 14px;
   max-width: 420px;
 }
 
@@ -355,11 +355,11 @@
 
   .thumbs {
     display: flex;
-    gap: 10px;
+    gap: 18px;
   }
 
   .thumb {
-    width: min(116px, 13cqh);
+    width: min(110px, 12.3cqh);
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
   }
 
