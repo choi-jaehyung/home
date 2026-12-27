@@ -45,7 +45,7 @@ const lineSeed = localFont({
 export const metadata: Metadata = {
   title: {
     template: "%s | 최재형 Jaehyung Choi",
-    default: "최재형 Jaehyung Choi — CFO · Finance · Web3",
+    default: "최재형 Jaehyung Choi — CFO, Finance, Web3",
   },
   description: "삼성전자·네이버·LINE에 걸쳐 20여년 간 재무와 경영을 다뤄왔습니다.",
   openGraph: {
@@ -74,7 +74,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   const messages = await getMessages();
 
   return (
-    <div className={`${geistSans.variable} ${geistMono.variable} ${nanumMyeongjo.variable} ${nanumGothic.variable} ${lineSeed.variable} min-h-full flex flex-col bg-white text-gray-900 antialiased`}>
+    <div className={`${geistSans.variable} ${geistMono.variable} ${nanumMyeongjo.variable} ${nanumGothic.variable} ${lineSeed.variable} font-sans min-h-full flex flex-col bg-white text-gray-900 antialiased`}>
       <NextIntlClientProvider messages={messages}>
         <AuthRedirect />
         <Header locale={locale} />

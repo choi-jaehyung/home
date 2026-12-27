@@ -1,0 +1,442 @@
+/* 첫 화면(매거진 표지). 크기 단위 cqw/cqh는 .cover 기준 */
+.cover {
+  --mast: #f3cd95;
+  --accent: #f2a07b;
+  --ink: #fff4e6;
+  container-type: size;
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  background: #1c140c;
+  color: var(--ink);
+  font-family: var(--font-line-seed), sans-serif;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+}
+
+.cover a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ── 배경 + 인물 (두 장이 정확히 겹쳐야 함) ── */
+.photo {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: 86%;
+  width: auto;
+  max-width: none;
+  transform: translateX(-52%);
+}
+
+.background {
+  z-index: 0;
+}
+
+.person {
+  z-index: 3;
+  pointer-events: none;
+}
+
+.topScrim,
+.bottomScrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.topScrim {
+  z-index: 1;
+  background: linear-gradient(180deg, rgb(28, 20, 12) 0%, rgb(28, 20, 12) 12%, rgba(28, 20, 12, 0.4) 17%, rgba(28, 20, 12, 0) 23%);
+}
+
+.bottomScrim {
+  z-index: 4;
+  background: linear-gradient(180deg, rgba(28, 20, 12, 0) 46%, rgba(28, 20, 12, 0.55) 64%, rgba(28, 20, 12, 0.9) 100%);
+}
+
+/* ── 타이틀 ── */
+.mast {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  top: 15.2cqh;
+  display: flex;
+  justify-content: center;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.mastInner {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.mastSmall {
+  font-size: 4.4cqw;
+  line-height: 1.3;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+
+.mastLarge {
+  font-size: 12cqw;
+  line-height: 1;
+  color: var(--mast);
+  text-shadow:
+    0 1px 0 rgba(180, 150, 115, 0.9),
+    0 2px 0 rgba(150, 120, 88, 0.9),
+    0 3px 1px rgba(0, 0, 0, 0.3),
+    0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+/* ── 위쪽 줄 ── */
+.top {
+  position: absolute;
+  z-index: 5;
+  left: 20px;
+  right: 20px;
+  top: 10px;
+  display: flex;
+  flex-direction: column-reverse;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.nav a {
+  padding: 12px 0;
+}
+
+.domain {
+  align-self: flex-end;
+  font-size: 10px;
+}
+
+/* ── 왼쪽: THEME + PHOTO ── */
+.left {
+  position: absolute;
+  z-index: 5;
+  left: 20px;
+  right: 20px;
+  bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.theme,
+.photos {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+}
+
+.headline {
+  font-weight: 300;
+  font-size: 40px;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.sub {
+  white-space: nowrap;
+  font-size: 12px;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+}
+
+.more {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.more a {
+  padding: 6px 0;
+}
+
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 420px;
+}
+
+.thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.thumb img {
+  object-fit: cover;
+}
+
+.mobileFoot {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 244, 230, 0.4);
+}
+
+.mobileFoot a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.mobileFoot .career {
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.meta {
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.metaCaps {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ── 오른쪽: Contents (데스크톱 전용) ── */
+.contents {
+  display: none;
+}
+
+.desktopOnly {
+  display: none;
+}
+
+@media (min-width: 901px) {
+  .cover {
+    --start: 46cqh;
+    background: #2a1d12;
+    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45);
+  }
+
+  .photo {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 52% 15%;
+    transform: none;
+  }
+
+  .topScrim {
+    background:
+      linear-gradient(180deg, rgba(18, 12, 6, 0.49) 0%, rgba(18, 12, 6, 0) 34%, rgba(18, 12, 6, 0) 58%, rgba(18, 12, 6, 0.85) 100%),
+      linear-gradient(90deg, rgba(18, 12, 6, 0.65) 0%, rgba(18, 12, 6, 0.36) 24%, rgba(18, 12, 6, 0) 40%, rgba(18, 12, 6, 0) 62%, rgba(18, 12, 6, 0.46) 100%);
+  }
+
+  .bottomScrim,
+  .mobileFoot,
+  .mobileOnly {
+    display: none;
+  }
+
+  .desktopOnly {
+    display: inline;
+  }
+
+  .mast {
+    top: 9.5cqh;
+  }
+
+  .mastSmall {
+    font-size: min(2.6cqw, 4.2cqh);
+    line-height: 1.25;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  }
+
+  .mastLarge {
+    font-size: min(12cqw, 18.8cqh);
+    text-shadow:
+      0 1px 0 rgba(180, 150, 115, 0.9),
+      0 2px 0 rgba(150, 120, 88, 0.9),
+      0 3px 0 rgba(118, 90, 62, 0.85),
+      0 4px 1px rgba(0, 0, 0, 0.25),
+      0 10px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  .top {
+    left: 4.4cqw;
+    right: 4.4cqw;
+    top: 22px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .nav {
+    gap: 28px;
+    letter-spacing: 0.12em;
+  }
+
+  .nav a {
+    padding: 0;
+  }
+
+  .domain {
+    align-self: auto;
+    font-size: 12px;
+  }
+
+  .left {
+    left: 4.4cqw;
+    right: auto;
+    top: var(--start);
+    bottom: 5cqh;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .theme {
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .photos {
+    gap: 10px;
+  }
+
+  .label {
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .headline {
+    font-size: min(4.8cqw, 7.4cqh);
+  }
+
+  .sub {
+    font-size: 17px;
+    letter-spacing: 0;
+    line-height: 1.5;
+  }
+
+  .more {
+    font-size: 14px;
+  }
+
+  .more a {
+    padding: 0;
+  }
+
+  .thumbs {
+    display: flex;
+    gap: 10px;
+  }
+
+  .thumb {
+    width: min(116px, 13cqh);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+
+  /* 위쪽 25px = 테두리 3px + 안쪽 여백 22px → Contents 글자가 THEME과 같은 높이 */
+  .contents {
+    position: absolute;
+    z-index: 5;
+    right: 3.3cqw;
+    top: calc(var(--start) - 25px);
+    bottom: 5cqh;
+    width: 300px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: min(16px, 1.7cqh);
+    background: rgba(22, 15, 9, 0.66);
+    backdrop-filter: blur(8px);
+    border-top: 3px solid var(--accent);
+    text-shadow: none;
+  }
+
+  .contents .label {
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .list {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .list a {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .list .meta,
+  .list .metaCaps {
+    font-size: 11px;
+  }
+
+  .careerText {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .postTitle {
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .rule {
+    height: 1px;
+    background: rgba(255, 244, 230, 0.35);
+  }
+
+  .links {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
+
+/* 세로가 짧은 노트북 화면: 시작 위치를 올려 목록 간격 확보 */
+@media (min-width: 901px) and (max-height: 760px) {
+  .cover {
+    --start: 40cqh;
+  }
+}

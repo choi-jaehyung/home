@@ -1,10 +1,15 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { usePathname } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 
 export default function Footer() {
   const t = useTranslations("footer");
+  const locale = useLocale();
+  const pathname = usePathname();
   const year = new Date().getFullYear();
+
+  if (pathname === `/${locale}`) return null;
 
   return (
     <footer className="border-t border-gray-100 py-8 mt-16">

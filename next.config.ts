@@ -7,6 +7,12 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/**": ["./content/**/*"],
   },
+  async redirects() {
+    return [
+      // Career는 About에 통합됨
+      { source: "/:locale(ko|en|ja)/career", destination: "/:locale/about#career", permanent: true },
+    ];
+  },
   images: {
     remotePatterns: [
       {

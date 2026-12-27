@@ -13,10 +13,12 @@ export default function Header({ locale }: Props) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
+  // 첫 화면은 표지 자체에 메뉴가 있음
+  if (pathname === `/${locale}`) return null;
+
   const navLinks = [
     { href: `/${locale}`, label: "Home" },
     { href: `/${locale}/about`, label: "About" },
-    { href: `/${locale}/career`, label: "Career" },
     { href: `/${locale}/articles`, label: "Writings" },
     { href: `/${locale}/photos`, label: "Photo" },
     { href: `/${locale}/works`, label: "Works" },
