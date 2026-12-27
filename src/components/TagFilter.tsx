@@ -1,7 +1,6 @@
 "use client";
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useTranslations } from "next-intl";
 
 type Props = {
   tags: string[];
@@ -9,7 +8,6 @@ type Props = {
 };
 
 export default function TagFilter({ tags, currentTag }: Props) {
-  const t = useTranslations("articles");
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -34,7 +32,7 @@ export default function TagFilter({ tags, currentTag }: Props) {
             : "border-gray-200 text-gray-500 hover:border-gray-400 hover:text-gray-900"
         }`}
       >
-        {t("all")}
+        전체
       </button>
       {tags.map((tag) => (
         <button

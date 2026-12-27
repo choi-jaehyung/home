@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
 import { getPost, renderMarkdown } from "@/lib/posts";
 import LikeButton from "@/components/LikeButton";
 import CommentSection from "@/components/CommentSection";
@@ -50,13 +49,13 @@ function isExternalUrl(src: string): boolean {
 }
 
 type Props = {
-  params: Promise<{ locale: string; slug: string }>;
+  params: Promise<{ slug: string }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale, slug: rawSlug } = await params;
+  const { slug: rawSlug } = await params;
   const slug = decodeURIComponent(rawSlug);
-  const post = getPost(slug, locale);
+  const post = getPost(slug, "ko");
   if (!post) return {};
   const ogImage = post.image ?? "/profile.png";
   return {
@@ -65,7 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: post.title,
       description: post.description,
-      url: `https://roarion.me/${locale}/articles/${slug}`,
+      url: `https://roarion.me/articles/${slug}`,
       type: "article",
       publishedTime: post.date,
       images: [{ url: ogImage }],
@@ -80,12 +79,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ArticlePage({ params }: Props) {
-  const { locale, slug: rawSlug } = await params;
+  const { slug: rawSlug } = await params;
   const slug = decodeURIComponent(rawSlug);
-  const post = getPost(slug, locale);
+  const post = getPost(slug, "ko");
   if (!post) notFound();
 
-  const t = await getTranslations({ locale, namespace: "articles" });
   const contentHtml = await renderMarkdown(post.content);
 
   return (
@@ -105,10 +103,10 @@ export default async function ArticlePage({ params }: Props) {
 
         <div className="relative z-10 max-w-2xl mx-auto px-6 py-16 sm:py-24 text-white">
           <Link
-            href={`/${locale}/articles`}
+            href="/articles"
             className="inline-flex items-center gap-1.5 text-sm text-white/60 hover:text-white transition-colors mb-8"
           >
-            ← {t("back")}
+            ← 글 목록
           </Link>
 
           <div className="flex flex-wrap gap-2 mb-5">
@@ -128,14 +126,14 @@ export default async function ArticlePage({ params }: Props) {
 
           <time className="text-sm text-white/50">
             {new Date(post.date).toLocaleDateString(
-              locale === "ko" ? "ko-KR" : locale === "ja" ? "ja-JP" : "en-US",
+              "ko-KR",
               { year: "numeric", month: "long", day: "numeric" }
             )}
           </time>
 
           <div className="mt-3">
             <Link
-              href={`/${locale}/admin/upload?tab=edit&file=${encodeURIComponent(post.filename)}`}
+              href={`/admin/upload?tab=edit&file=${encodeURIComponent(post.filename)}`}
               className="text-xs text-white/40 border border-white/20 rounded-full px-2.5 py-0.5 hover:text-white/70 hover:border-white/40 transition-colors"
             >
               Admin
@@ -149,7 +147,7 @@ export default async function ArticlePage({ params }: Props) {
         <article
           className="prose-article max-w-2xl"
           style={{
-            fontFamily: FONT_MAP[post.font || "sans"] ?? FONT_MAP.sans,
+            fontFamily: FONT_MAP[post.font || "line-seed"] ?? FONT_MAP["line-seed"],
             fontSize: FONT_SIZE_MAP[post.fontSize || "base"] ?? FONT_SIZE_MAP.base,
             lineHeight: resolve(LINE_HEIGHT_MAP, post.lineHeight, "relaxed"),
             ["--para-spacing" as string]: resolve(PARA_SPACING_MAP, post.paragraphSpacing, "normal"),
@@ -162,7 +160,7 @@ export default async function ArticlePage({ params }: Props) {
         </div>
 
         <div className="w-full">
-          <CommentSection slug={slug} locale={locale} />
+          <CommentSection slug={slug} />
         </div>
       </div>
     </div>

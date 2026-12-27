@@ -1,40 +1,27 @@
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
 import { getPostsByLocale, getAllTags } from "@/lib/posts";
 import TagFilter from "@/components/TagFilter";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 
 type Props = {
-  params: Promise<{ locale: string }>;
   searchParams: Promise<{ tag?: string }>;
 };
 
-const ARTICLES_DESC: Record<string, string> = {
-  ko: "최재형의 글 모음 — 생각, 독서, 그리고 금융·Web3에 관한 기록",
-  en: "Writings by Jaehyung Choi — thoughts on books, finance, and Web3",
-  ja: "崔在亨の文章集 — 思考、読書、ファイナンス・Web3について",
+const TITLE = "글";
+const DESCRIPTION = "최재형의 글 모음 — 생각, 독서, 그리고 금융·Web3에 관한 기록";
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: { title: TITLE, description: DESCRIPTION, url: "https://roarion.me/articles" },
 };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "articles" });
-  const title = t("title");
-  const description = ARTICLES_DESC[locale] ?? ARTICLES_DESC.ko;
-  return {
-    title,
-    description,
-    openGraph: { title, description, url: `https://roarion.me/${locale}/articles` },
-  };
-}
-
-export default async function ArticlesPage({ params, searchParams }: Props) {
-  const { locale } = await params;
+export default async function ArticlesPage({ searchParams }: Props) {
   const { tag } = await searchParams;
-  const t = await getTranslations({ locale, namespace: "articles" });
 
-  const posts = getPostsByLocale(locale);
-  const tags = getAllTags(locale);
+  const posts = getPostsByLocale("ko");
+  const tags = getAllTags("ko");
   const filtered = tag ? posts.filter((p) => p.tags.includes(tag)) : posts;
 
   return (
@@ -45,7 +32,7 @@ export default async function ArticlesPage({ params, searchParams }: Props) {
             Writings
           </h1>
           <Link
-            href={`/${locale}/admin/upload`}
+            href="/admin/upload"
             className="text-xs text-gray-400 border border-gray-200 rounded-full px-2.5 py-0.5 hover:border-gray-400 hover:text-gray-600 transition-colors"
           >
             Admin
@@ -61,14 +48,14 @@ export default async function ArticlesPage({ params, searchParams }: Props) {
       {filtered.length === 0 ? (
         <div className="text-center py-20">
           <p className="text-4xl mb-4">📭</p>
-          <p className="text-gray-400 text-sm">{t("no_results")}</p>
+          <p className="text-gray-400 text-sm">해당 태그의 글이 없습니다.</p>
         </div>
       ) : (
         <div className="grid gap-4">
           {filtered.map((post) => (
             <Link
               key={post.slug}
-              href={`/${locale}/articles/${post.slug}`}
+              href={`/articles/${post.slug}`}
               className="group bg-white rounded-2xl p-6 border border-gray-100 hover:border-gray-200 hover:shadow-md transition-all"
             >
               <div className="flex items-start justify-between gap-6">
@@ -91,7 +78,7 @@ export default async function ArticlesPage({ params, searchParams }: Props) {
                 <div className="flex flex-col items-end gap-3 flex-shrink-0">
                   <time className="text-xs text-gray-400 whitespace-nowrap">
                     {new Date(post.date).toLocaleDateString(
-                      locale === "ko" ? "ko-KR" : locale === "ja" ? "ja-JP" : "en-US",
+                      "ko-KR",
                       { year: "numeric", month: "short", day: "numeric" }
                     )}
                   </time>

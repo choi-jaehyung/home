@@ -3,10 +3,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PhotoGrid from "./PhotoGrid";
 
-type Props = {
-  params: Promise<{ locale: string }>;
-};
-
 type Photo = {
   id: string;
   url: string;
@@ -21,8 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function PhotosPage({ params }: Props) {
-  const { locale } = await params;
+export default async function PhotosPage() {
   const supabase = await createServerSupabaseClient();
 
   const { data: photos } = supabase
@@ -41,7 +36,7 @@ export default async function PhotosPage({ params }: Props) {
             Photo
           </h1>
           <Link
-            href={`/${locale}/admin/photos`}
+            href="/admin/photos"
             className="text-xs text-gray-400 border border-gray-200 rounded-full px-2.5 py-0.5 hover:border-gray-400 hover:text-gray-600 transition-colors"
           >
             Admin

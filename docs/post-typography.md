@@ -17,12 +17,12 @@
 
 | 값 | 적용 폰트 | 특징 |
 |----|-----------|------|
-| `sans` *(디폴트)* | Geist Sans, system-ui | 깔끔하고 현대적 |
+| `sans` | Geist Sans, system-ui | 깔끔하고 현대적 |
 | `serif` | Georgia, Cambria, Times New Roman | 클래식하고 문학적 |
 | `mono` | Geist Mono | 코드/기술 글에 적합 |
 | `nanum-myeongjo` | 나눔명조 | 한국어 명조체, 문학적 |
 | `nanum-gothic` | 나눔고딕 | 한국어 고딕체, 깔끔한 본문 |
-| `line-seed` | LINE Seed KR | LINE 산세리프, 모던한 느낌 *(폰트 파일 별도 추가 필요)* |
+| `line-seed` *(디폴트)* | LINE Seed KR | LINE 산세리프, 모던한 느낌 |
 
 ---
 

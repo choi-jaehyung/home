@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase";
 
@@ -41,6 +41,14 @@ function fileToBase64(file: File): Promise<string> {
 }
 
 export default function UploadPage() {
+  return (
+    <Suspense>
+      <UploadForm />
+    </Suspense>
+  );
+}
+
+function UploadForm() {
   const [userEmail, setUserEmail] = useState<string | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [accessToken, setAccessToken] = useState<string | null>(null);

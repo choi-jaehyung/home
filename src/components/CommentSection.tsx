@@ -15,10 +15,9 @@ type Comment = {
 
 type Props = {
   slug: string;
-  locale: string;
 };
 
-export default function CommentSection({ slug, locale }: Props) {
+export default function CommentSection({ slug }: Props) {
   const [comments, setComments] = useState<Comment[]>([]);
   const [user, setUser] = useState<User | null>(null);
   const [content, setContent] = useState("");
@@ -86,7 +85,7 @@ export default function CommentSection({ slug, locale }: Props) {
 
   const formatDate = (dateStr: string) => {
     return new Date(dateStr).toLocaleDateString(
-      locale === "ko" ? "ko-KR" : locale === "ja" ? "ja-JP" : "en-US",
+      "ko-KR",
       { year: "numeric", month: "short", day: "numeric" }
     );
   };
