@@ -19,34 +19,28 @@ export default function TagFilter({ tags, currentTag }: Props) {
     } else {
       params.delete("tag");
     }
-    router.push(`${pathname}?${params.toString()}`);
+    const query = params.toString();
+    router.push(query ? `${pathname}?${query}` : pathname);
   };
 
+  const item = (active: boolean) =>
+    `shrink-0 pt-2 pb-1.5 sm:py-0 sm:pb-[3px] border-b-2 transition-colors ${
+      active ? "text-accent border-accent" : "text-ink/75 border-transparent hover:text-ink"
+    }`;
+
   return (
-    <div className="flex flex-wrap gap-2 mb-10">
-      <button
-        onClick={() => setTag(undefined)}
-        className={`px-3.5 py-1.5 text-sm rounded-full border transition-colors ${
-          !currentTag
-            ? "bg-gray-900 text-white border-gray-900"
-            : "border-gray-200 text-gray-500 hover:border-gray-400 hover:text-gray-900"
-        }`}
-      >
+    <nav
+      aria-label="태그"
+      className="flex gap-[18px] sm:gap-x-[22px] sm:gap-y-2.5 overflow-x-auto sm:overflow-visible sm:flex-wrap whitespace-nowrap pb-2.5 sm:pb-[22px] text-[13px] sm:text-sm font-bold"
+    >
+      <button type="button" onClick={() => setTag(undefined)} aria-pressed={!currentTag} className={item(!currentTag)}>
         전체
       </button>
       {tags.map((tag) => (
-        <button
-          key={tag}
-          onClick={() => setTag(tag)}
-          className={`px-3.5 py-1.5 text-sm rounded-full border transition-colors ${
-            currentTag === tag
-              ? "bg-gray-900 text-white border-gray-900"
-              : "border-gray-200 text-gray-500 hover:border-gray-400 hover:text-gray-900"
-          }`}
-        >
+        <button key={tag} type="button" onClick={() => setTag(tag)} aria-pressed={currentTag === tag} className={item(currentTag === tag)}>
           #{tag}
         </button>
       ))}
-    </div>
+    </nav>
   );
 }

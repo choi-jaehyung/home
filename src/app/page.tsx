@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getPostsByLocale } from "@/lib/posts";
+import { formatDotDate, getPostsByLocale, isListedPost } from "@/lib/posts";
 import { createServerSupabaseClient } from "@/lib/supabase-server";
 import styles from "./Cover.module.css";
 
@@ -12,7 +12,7 @@ type Photo = {
 };
 
 const TITLE = "최재형 Jaehyung Choi — CFO, Finance, Web3";
-const DESCRIPTION = "삼성전자·네이버·LINE에 걸쳐 20여년 간 재무와 경영을 다뤄왔습니다.";
+const DESCRIPTION = "재무전문가 21년, 제조업에서 IT 그리고 금융업까지";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -20,12 +20,7 @@ export const metadata: Metadata = {
   openGraph: { title: TITLE, description: DESCRIPTION, url: "https://roarion.me" },
 };
 
-// 삭제 예정이라 표지에 올리지 않는 글
-const HIDDEN_ON_COVER = "권한과 책임";
-
-function formatDate(date: string): string {
-  return new Date(date).toISOString().slice(0, 10).replaceAll("-", ".");
-}
+const formatDate = formatDotDate;
 
 async function getRecentPhotos(): Promise<Photo[]> {
   const supabase = await createServerSupabaseClient();
@@ -41,7 +36,7 @@ async function getRecentPhotos(): Promise<Photo[]> {
 
 export default async function HomePage() {
   const posts = getPostsByLocale("ko")
-    .filter((post) => post.slug.normalize("NFC") !== HIDDEN_ON_COVER)
+    .filter(isListedPost)
     .slice(0, 4);
   const photos = await getRecentPhotos();
   const latest = posts[0];

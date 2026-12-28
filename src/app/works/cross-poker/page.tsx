@@ -21,7 +21,7 @@ const translations = {
   select_value: "숫자",
   card_tracker: "카드 현황",
   how_to_play: "게임 방법",
-  rules_text: "28장(8~A, 4무늬)에서 25장을 5×5 보드에 배치합니다. 각 행·열·대각선은 포커 족보를 이룹니다. 공개된 카드와 족보 단서를 이용해 숨겨진 카드를 맞혀보세요.",
+  rules_text: "28장(8~A, 4무늬)에서 25장을 5×5 보드에 배치합니다. 각 행, 열, 대각선은 포커 족보를 이룹니다. 공개된 카드와 족보 단서를 이용해 숨겨진 카드를 맞혀보세요.",
   time: "시간",
   difficulty_select: "난이도 선택",
   start_game: "시작",

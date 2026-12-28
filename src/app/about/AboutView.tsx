@@ -9,6 +9,14 @@ const LANGS: { code: Lang; label: string; href: string }[] = [
   { code: "ja", label: "日本語", href: "/about/ja" },
 ];
 
+const PRESS_URL =
+  "https://www.thebell.co.kr/front/newsview.asp?click=F&key=202308031505361280107523&lcode=00";
+const LINKEDIN_URL = "https://www.linkedin.com/in/jaehyungchoi81";
+const EMAIL = "roarion@gmail.com";
+
+const NAME_SHADOW =
+  "[text-shadow:0_1px_0_rgba(180,150,115,0.9),0_2px_0_rgba(150,120,88,0.9),0_3px_0_rgba(118,90,62,0.85),0_10px_24px_rgba(0,0,0,0.45)]";
+
 export function aboutMetadata(lang: Lang): Metadata {
   const { title, description } = ABOUT[lang];
   const url = LANGS.find((l) => l.code === lang)!.href;
@@ -23,229 +31,249 @@ export function aboutMetadata(lang: Lang): Metadata {
   };
 }
 
+function Label({ children, as: Tag = "span" }: { children: React.ReactNode; as?: "span" | "h2" }) {
+  return <Tag className="m-0 text-[11px] sm:text-xs font-bold tracking-[0.18em] text-accent">{children}</Tag>;
+}
+
+function SectionHead({ label, children }: { label: string; children?: React.ReactNode }) {
+  return (
+    <div className="flex items-center gap-3 sm:gap-[18px] mb-6 sm:mb-8 flex-wrap">
+      <Label as="h2">{label}</Label>
+      <div className="flex-1 h-px bg-ink/20" />
+      {children}
+    </div>
+  );
+}
+
+function LangNav({ lang, anchor = "" }: { lang: Lang; anchor?: string }) {
+  return (
+    <nav aria-label="Language" className="flex gap-3 sm:gap-4 text-xs sm:text-[13px] font-bold">
+      {LANGS.map((l) => (
+        <Link
+          key={l.code}
+          href={`${l.href}${anchor}`}
+          lang={l.code}
+          aria-current={l.code === lang ? "page" : undefined}
+          className={l.code === lang ? "text-accent" : "text-ink/70 hover:text-ink"}
+        >
+          {l.label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
 export default function AboutView({ lang }: { lang: Lang }) {
   const c = ABOUT[lang];
 
   return (
-    <div lang={lang} className="bg-gray-950 text-white min-h-screen">
-
-      {/* ── Hero ───────────────────────────────────────── */}
-      <section className="max-w-4xl mx-auto px-6 pt-20 pb-16 flex flex-col sm:flex-row items-stretch gap-10">
-        <div className="flex-shrink-0">
-          <div className="rounded-2xl overflow-hidden ring-2 ring-white/10 shadow-2xl w-28 sm:w-36">
-            <Image
-              src="/profile.png"
-              alt="Jaehyung Choi"
-              width={144}
-              height={400}
-              sizes="(max-width: 640px) 112px, 144px"
-              className="w-full h-auto object-cover object-top"
-              priority
-            />
+    <div lang={lang} className="bg-paper text-ink">
+      {/* ── Hero ── */}
+      <section className="max-w-[1200px] mx-auto sm:px-10 sm:pt-[72px] sm:pb-[72px] flex flex-col-reverse sm:flex-row sm:flex-wrap gap-0 sm:gap-14 items-stretch">
+        <div className="px-5 sm:px-0 pt-5 sm:pt-0 pb-10 sm:pb-0 sm:flex-[999_1_560px] min-w-0 flex flex-col justify-end gap-3.5 sm:gap-[18px]">
+          <div className="hidden sm:flex items-center justify-between gap-4">
+            <Label>ABOUT</Label>
+            <LangNav lang={lang} />
+          </div>
+          <h1 className="hidden sm:flex m-0 items-baseline flex-wrap gap-x-5 gap-y-1 font-bold tracking-[-0.05em] leading-none">
+            <span className={`text-[112px] text-mast ${NAME_SHADOW}`}>{c.name}</span>
+            <span className="text-[34px] font-extralight tracking-[-0.02em]">{c.altName}</span>
+          </h1>
+          <h1 className="sr-only sm:hidden">{c.name} {c.altName}</h1>
+          <div className="sm:hidden">
+            <LangNav lang={lang} />
+          </div>
+          <p className="m-0 sm:mt-1.5 text-[11px] sm:text-xs font-bold tracking-[0.16em] uppercase text-ink/70">CFO, Finance, Web3</p>
+          <p className="m-0 text-[21px] sm:text-[26px] font-bold leading-[1.4] tracking-[-0.02em]">
+            {c.careerLine[0]}
+            <br />
+            {c.careerLine[1]}
+          </p>
+          <p className="m-0 max-w-[640px] text-[15px] sm:text-[17px] leading-[1.8] text-ink/80">{c.intro}</p>
+          <div className="flex gap-5 sm:gap-[22px] sm:mt-2.5 text-[13px] sm:text-sm font-bold">
+            <a href="#career" className="py-2 sm:py-0 hover:underline underline-offset-4">{c.toCareer}</a>
+            <a href="#contact" className="py-2 sm:py-0 hover:underline underline-offset-4">{c.toContact}</a>
           </div>
         </div>
-        <div>
-          <nav aria-label="Language" className="flex gap-4 mb-4 text-xs">
-            {LANGS.map((l) => (
-              <Link
-                key={l.code}
-                href={l.href}
-                lang={l.code}
-                aria-current={l.code === lang ? "page" : undefined}
-                className={l.code === lang ? "text-white font-bold" : "text-gray-400 hover:text-white transition-colors"}
-              >
-                {l.label}
-              </Link>
-            ))}
-          </nav>
-          <h1 className="text-3xl sm:text-4xl font-bold mb-1 tracking-tight">
-            {c.name} <span className="text-gray-400 font-normal text-2xl sm:text-3xl">{c.altName}</span>
-          </h1>
-          <p className="text-gray-400 text-sm mb-5 tracking-wide">CFO, Finance, Web3</p>
-          <p className="text-gray-300 leading-relaxed max-w-xl text-sm sm:text-base">
-            {c.intro}
-          </p>
+        <div className="relative h-[460px] sm:h-auto sm:min-h-[520px] sm:flex-[1_1_340px] min-w-0 overflow-hidden sm:shadow-[0_18px_40px_rgba(0,0,0,0.45)]">
+          <Image
+            src="/images/cover/study.webp"
+            alt={c.photoAlt}
+            fill
+            priority
+            sizes="(max-width: 640px) 100vw, 420px"
+            className="object-cover object-[52%_20%] sm:object-[52%_18%]"
+          />
+          <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(28,20,12,0)_45%,rgba(28,20,12,0.85)_85%,#1c140c_100%)] sm:bg-[linear-gradient(180deg,rgba(18,12,6,0)_55%,rgba(18,12,6,0.7)_100%)]" />
+          <div className="sm:hidden absolute left-5 right-5 bottom-[18px] flex flex-col gap-1.5">
+            <Label>ABOUT</Label>
+            <p className="m-0 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-bold tracking-[-0.05em] leading-none" aria-hidden="true">
+              <span className={`text-[72px] text-mast ${NAME_SHADOW}`}>{c.name}</span>
+              <span className="text-[22px] font-extralight tracking-[-0.02em]">{c.altName}</span>
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* ── Expertise ──────────────────────────────────── */}
-      <section className="border-t border-white/8 py-14">
-        <div className="max-w-4xl mx-auto px-6">
-          <p className="text-xs font-bold tracking-[0.2em] text-gray-500 uppercase mb-8">Expertise</p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-            {c.expertise.map((item) => (
-              <div key={item.label} className="bg-white/5 hover:bg-white/8 border border-white/8 rounded-xl p-5 transition-colors">
-                <p className="text-base font-semibold text-white mb-1">{item.label}</p>
-                <p className="text-xs text-gray-400 leading-relaxed">{item.desc}</p>
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-10">
+        {/* ── At a glance ── */}
+        <section aria-label={c.glanceLabel} className="pb-11 sm:pb-[88px]">
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-x-[18px] gap-y-5 sm:gap-8">
+            {c.glance.map((g) => (
+              <div key={g.label} className="flex flex-col gap-1.5 sm:gap-2.5 pt-3.5 sm:pt-[22px] border-t border-ink/20">
+                <span className="flex items-baseline gap-1">
+                  <span className="text-[36px] sm:text-[52px] font-extralight tracking-[-0.04em] leading-none">{g.num}</span>
+                  {g.unit && <span className="text-[13px] sm:text-base font-bold text-accent">{g.unit}</span>}
+                </span>
+                <span className="text-xs sm:text-sm text-ink/80">{g.label}</span>
               </div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ── Press ──────────────────────────────────────── */}
-      <section className="border-t border-white/8 py-14">
-        <div className="max-w-4xl mx-auto px-6">
-          <p className="text-xs font-bold tracking-[0.2em] text-gray-500 uppercase mb-8">Press</p>
-          <div className="space-y-4">
+        {/* ── Highlights + Press ── */}
+        <section className="pb-11 sm:pb-[88px]">
+          <SectionHead label="HIGHLIGHTS" />
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-6">
+            {c.highlights.map((h, i) => (
+              <div key={h.title} className="flex flex-col gap-2 sm:gap-2.5 px-[18px] sm:px-[26px] pt-[18px] sm:pt-6 pb-5 sm:pb-[26px] bg-panel border-t-[3px] border-accent">
+                <span className="text-[11px] sm:text-xs font-bold text-accent">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-lg sm:text-[21px] font-bold tracking-[-0.02em]">{h.title}</span>
+                <span className="text-[13px] sm:text-[15px] leading-[1.7] text-ink/80">{h.desc}</span>
+              </div>
+            ))}
             <a
-              href="https://www.thebell.co.kr/front/newsview.asp?click=F&key=202308031505361280107523&lcode=00"
+              href={PRESS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="block bg-white/5 hover:bg-white/8 border border-white/8 rounded-xl p-5 transition-colors group"
+              className="group flex flex-col gap-2 sm:gap-2.5 px-[18px] sm:px-[26px] pt-[18px] sm:pt-6 pb-5 sm:pb-[26px] border border-ink/25 hover:border-ink/50 transition-colors"
             >
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="text-xs text-gray-500 mb-2">{c.press.source}</p>
-                  <p className="text-sm font-semibold text-white mb-2 group-hover:text-gray-100">
-                    {c.press.title}
-                  </p>
-                  <p className="text-xs text-gray-400 leading-relaxed">
-                    {c.press.summary}
-                  </p>
-                </div>
-                <svg className="w-4 h-4 text-gray-600 group-hover:text-gray-400 flex-shrink-0 mt-1 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-              </div>
+              <Label>PRESS</Label>
+              <span className="text-xs sm:text-[13px] text-ink/70">{c.press.source}</span>
+              <span className="text-[17px] sm:text-xl font-bold leading-[1.4] tracking-[-0.02em]">{c.press.title}</span>
+              <span className="mt-auto text-[13px] sm:text-sm font-bold group-hover:underline underline-offset-4">{c.press.cta}</span>
             </a>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ── Career ─────────────────────────────────────── */}
-      <section id="career" className="border-t border-white/8 py-14 scroll-mt-20">
-        <div className="max-w-4xl mx-auto px-6">
-          <p className="text-xs font-bold tracking-[0.2em] text-gray-500 uppercase mb-12">Career</p>
-
-          {/* Timeline */}
-          <div className="relative">
-            {/* Vertical line */}
-            <div className="absolute left-[7px] top-2 bottom-2 w-px bg-white/10" />
-
-            <div className="space-y-12">
-              {c.careers.map((career, idx) => (
-                <div key={idx} className="relative pl-10">
-                  {/* Dot */}
-                  <div className={`absolute left-0 top-1.5 w-3.5 h-3.5 rounded-full border-2 flex-shrink-0 ${
-                    career.current
-                      ? "bg-white border-white"
-                      : "bg-gray-700 border-gray-400"
-                  }`} />
-
-                  {/* Period */}
-                  <p className="text-xs text-gray-400 mb-2 tracking-wider">{career.period}</p>
-
-                  {/* Company & Role */}
-                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
-                    <span className="text-xl font-bold text-white">{career.company}</span>
-                    {career.current && (
-                      <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-300 bg-emerald-400/10 border border-emerald-400/30 px-2 py-0.5 rounded-full">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                        {c.currentLabel}
-                      </span>
-                    )}
-                  </div>
-                  <div className="mb-1">
-                    <span className="text-sm font-medium text-gray-400">{career.role}</span>
-                  </div>
-                  <p className="text-xs text-gray-400 mb-6">{career.location}</p>
-
-                  {/* Projects */}
-                  <div className="space-y-4">
-                    {career.projects.map((project, pIdx) => (
-                      <div key={pIdx} className="rounded-xl border border-white/8 bg-white/5 px-5 py-4">
-                        <div className="flex items-center gap-2 mb-3">
-                          <span className="text-sm font-semibold text-gray-200">{project.name}</span>
-                          {project.period && (
-                            <span className="text-xs text-gray-400">{project.period}</span>
-                          )}
-                          {project.note && (
-                            <span className="text-xs text-gray-300 bg-white/10 px-1.5 py-0.5 rounded">{project.note}</span>
-                          )}
-                        </div>
-                        <ul className="space-y-2">
-                          {project.highlights.map((h, hIdx) => (
-                            <li key={hIdx} className="flex items-start gap-2.5 text-sm text-gray-300 leading-relaxed">
-                              <span className="mt-2 w-1 h-1 rounded-full bg-gray-400 flex-shrink-0" />
-                              {h.link ? (
-                                <span>
-                                  {h.text}{" "}
-                                  <a
-                                    href={h.link}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="text-gray-400 hover:text-white underline underline-offset-2 text-xs transition-colors"
-                                  >
-                                    {c.articleLabel}
-                                  </a>
-                                </span>
-                              ) : h.text}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-
-              {/* Education */}
-              <div className="relative pl-10">
-                <div className="absolute left-0 top-1.5 w-3.5 h-3.5 rounded-full bg-gray-800 border-2 border-gray-600 flex-shrink-0" />
-                <p className="text-xs text-gray-400 mb-2 tracking-wider">2000 – 2005</p>
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
-                  <span className="text-xl font-bold text-white">Yonsei University</span>
-                </div>
-                <div className="mb-1">
-                  <span className="text-sm font-medium text-gray-400">{c.major}</span>
-                </div>
-                <p className="text-xs text-gray-400 mb-6">Seoul</p>
-                <div className="rounded-xl border border-white/8 bg-white/5 px-5 py-4">
-                  <ul className="space-y-2">
-                    {c.education.map((line) => (
-                      <li key={line} className="flex items-start gap-2.5 text-sm text-gray-300 leading-relaxed">
-                        <span className="mt-2 w-1 h-1 rounded-full bg-gray-400 flex-shrink-0" />
-                        {line}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+        {/* ── Expertise ── */}
+        <section className="pb-11 sm:pb-[88px]">
+          <SectionHead label="EXPERTISE" />
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-[18px] gap-y-6 sm:gap-9">
+            {c.expertise.map((e, i) => (
+              <div key={e.title} className="flex flex-col gap-1.5 sm:gap-2">
+                <span className="text-[11px] sm:text-xs font-bold text-accent">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-base sm:text-[19px] font-bold">{e.title}</span>
+                <span className="text-xs sm:text-sm leading-[1.6] text-ink/70">{e.desc}</span>
               </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ── Career ── */}
+        <section id="career" className="pb-11 sm:pb-[88px] scroll-mt-28">
+          <SectionHead label="CAREER">
+            <LangNav lang={lang} anchor="#career" />
+          </SectionHead>
+          <div className="flex flex-col gap-11 sm:gap-16">
+            {c.careers.map((job) => (
+              <article key={`${job.year}-${job.company}`} className="flex flex-col sm:grid sm:grid-cols-[220px_minmax(0,1fr)] gap-3.5 sm:gap-10">
+                <div className="flex sm:flex-col items-baseline sm:items-start gap-2.5 sm:gap-2">
+                  <span className="text-[32px] sm:text-[44px] font-extralight tracking-[-0.03em] leading-none">{job.year}</span>
+                  <span className="text-[13px] sm:text-sm text-ink/70">{job.until}</span>
+                  {job.current && (
+                    <span className="sm:mt-1.5 text-[10px] sm:text-[11px] font-bold tracking-[0.12em] text-paper bg-accent px-2 py-1">
+                      {c.currentLabel}
+                    </span>
+                  )}
+                </div>
+                <div className="flex flex-col gap-3.5 sm:gap-[22px] min-w-0">
+                  <div className="flex flex-col gap-1 sm:gap-1.5">
+                    <h3 className="m-0 text-2xl sm:text-[32px] font-bold tracking-[-0.02em]">{job.company}</h3>
+                    <span className="text-sm sm:text-[15px] font-bold text-accent">{job.role}</span>
+                    {job.location && <span className="text-xs sm:text-sm text-ink/60">{job.location}</span>}
+                  </div>
+                  {job.intro && <p className="m-0 max-w-[760px] text-[13px] sm:text-[15px] leading-[1.75] text-ink/80">{job.intro}</p>}
+                  {job.projects.length > 0 && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-9 gap-y-5 sm:gap-y-7">
+                      {job.projects.map((p) => (
+                        <div key={p.name} className="flex flex-col gap-2.5 sm:gap-3 pt-3.5 sm:pt-[18px] border-t border-ink/20">
+                          <div className="flex gap-2 sm:gap-2.5 items-baseline flex-wrap">
+                            <span className="text-base sm:text-lg font-bold">{p.name}</span>
+                            {p.sub && <span className="text-xs sm:text-[13px] text-ink/60">{p.sub}</span>}
+                            <span className="text-[11px] sm:text-xs text-ink/60">{p.period}</span>
+                            {p.note && <span className="text-[10px] sm:text-[11px] font-bold text-accent border border-accent px-1.5 py-px">{p.note}</span>}
+                          </div>
+                          <ul className="m-0 p-0 list-none flex flex-col gap-1.5 sm:gap-2">
+                            {p.items.map((item) => (
+                              <li key={item.text} className="flex gap-2 sm:gap-2.5 text-[13px] sm:text-sm leading-[1.65] text-ink/80">
+                                <span aria-hidden="true" className="shrink-0 w-[7px] sm:w-2 h-px mt-2.5 sm:mt-[11px] bg-accent" />
+                                <span>
+                                  {item.text}
+                                  {item.link && (
+                                    <>
+                                      {" "}
+                                      <a href={item.link} target="_blank" rel="noopener noreferrer" className="font-bold text-accent hover:underline underline-offset-2">
+                                        {c.articleLabel}
+                                      </a>
+                                    </>
+                                  )}
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* ── Education + Languages ── */}
+        <section className="pb-11 sm:pb-[88px] grid grid-cols-1 sm:grid-cols-2 gap-9 sm:gap-14">
+          <div>
+            <h2 className="m-0 mb-3 sm:mb-[18px] text-[11px] sm:text-xs font-bold tracking-[0.18em] text-accent">EDUCATION</h2>
+            {c.education.map((e) => (
+              <div key={e.school} className="grid grid-cols-[64px_minmax(0,1fr)] sm:grid-cols-[80px_minmax(0,1fr)] gap-3 sm:gap-4 py-3.5 sm:py-4 border-t border-ink/20">
+                <span className="text-[13px] sm:text-sm text-ink/60">{e.year}</span>
+                <span className="flex flex-col gap-1">
+                  <span className="text-base sm:text-lg font-bold">{e.school}</span>
+                  <span className="text-[13px] sm:text-sm leading-[1.6] text-ink/80">{e.desc}</span>
+                </span>
+              </div>
+            ))}
+            <div className="grid grid-cols-[64px_minmax(0,1fr)] sm:grid-cols-[80px_minmax(0,1fr)] gap-3 sm:gap-4 py-3.5 sm:py-4 border-t border-ink/20">
+              <span className="text-[13px] sm:text-sm text-ink/60">{c.certLabel}</span>
+              <span className="text-[15px] sm:text-base font-bold">{c.cert}</span>
             </div>
           </div>
-        </div>
-      </section>
+          <div>
+            <h2 className="m-0 mb-3 sm:mb-[18px] text-[11px] sm:text-xs font-bold tracking-[0.18em] text-accent">LANGUAGES</h2>
+            {c.languages.map((l) => (
+              <div key={l.name} className="grid grid-cols-[64px_minmax(0,1fr)] sm:grid-cols-[80px_minmax(0,1fr)] gap-3 sm:gap-4 py-3.5 sm:py-4 border-t border-ink/20">
+                <span className="text-[13px] sm:text-base sm:font-bold">{l.name}</span>
+                <span className="text-[13px] sm:text-sm leading-[1.6] text-ink/80">{l.level}</span>
+              </div>
+            ))}
+          </div>
+        </section>
 
-      {/* ── Contact ────────────────────────────────────── */}
-      <section className="border-t border-white/8 py-14">
-        <div className="max-w-4xl mx-auto px-6">
-          <p className="text-xs font-bold tracking-[0.2em] text-gray-500 uppercase mb-6">Contact</p>
-          <div className="flex flex-col gap-3">
-            <a
-              href="mailto:roarion@gmail.com"
-              className="inline-flex items-center gap-2 text-sm text-gray-300 hover:text-white transition-colors"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-              </svg>
-              roarion@gmail.com
-            </a>
-            <a
-              href="https://www.linkedin.com/in/재형-jaehyung-최-choi-a8622975/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm text-gray-300 hover:text-white transition-colors"
-            >
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-              </svg>
-              LinkedIn
+        {/* ── Contact ── */}
+        <section id="contact" className="pt-9 sm:pt-14 pb-12 sm:pb-24 border-t border-ink/20 flex flex-col sm:flex-row sm:flex-wrap sm:justify-between sm:items-end gap-3 sm:gap-8 scroll-mt-28">
+          <div className="flex flex-col gap-3 sm:gap-3.5">
+            <Label>CONTACT</Label>
+            <a href={`mailto:${EMAIL}`} className="text-[30px] sm:text-[52px] font-extralight tracking-[-0.035em] leading-[1.05] hover:text-accent transition-colors break-all">
+              {EMAIL}
             </a>
           </div>
-        </div>
-      </section>
-
+          <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="text-base sm:text-xl font-bold py-2 sm:py-0 hover:underline underline-offset-4">
+            LinkedIn ↗
+          </a>
+        </section>
+      </div>
     </div>
   );
 }

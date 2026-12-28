@@ -9,9 +9,10 @@ export default function Footer() {
   if (pathname === "/") return null;
 
   return (
-    <footer className="border-t border-gray-100 py-8 mt-16">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center text-sm text-gray-400">
-        <p>© {year} Jaehyung Choi. All rights reserved.</p>
+    <footer className="border-t border-ink/15 bg-paper">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-10 py-6 sm:py-[26px] flex justify-between gap-4 flex-wrap text-[11px] sm:text-xs font-bold tracking-[0.08em] text-ink/60">
+        <span>roarion.me</span>
+        <span>© {year} Jaehyung Choi</span>
       </div>
     </footer>
   );

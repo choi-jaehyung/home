@@ -52,20 +52,27 @@ export default function LikeButton({ slug }: Props) {
 
   return (
     <button
+      type="button"
       onClick={toggle}
       disabled={loading}
-      className={`group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border text-sm font-medium transition-all ${
-        liked
-          ? "bg-red-50 border-red-200 text-red-500 hover:bg-red-100"
-          : "bg-white border-gray-200 text-gray-500 hover:border-gray-300 hover:text-gray-700"
+      aria-pressed={liked}
+      className={`group inline-flex items-center gap-2.5 min-h-12 px-6 rounded-full border text-[15px] font-bold transition-colors ${
+        liked ? "border-accent text-accent" : "border-ink/35 text-ink hover:border-ink/60"
       }`}
     >
-      <span
-        className={`text-base transition-transform ${loading ? "scale-90" : liked ? "scale-110" : "group-hover:scale-110"}`}
+      <svg
+        aria-hidden="true"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill={liked ? "#f2a07b" : "none"}
+        stroke="#f2a07b"
+        strokeWidth="2"
+        className={`transition-transform ${loading ? "scale-90" : liked ? "scale-110" : "group-hover:scale-110"}`}
       >
-        {liked ? "❤️" : "🤍"}
-      </span>
-      <span>{count > 0 ? count : ""}</span>
+        <path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3.1 4.5 6.8 4.5c2.1 0 3.6 1.2 4.2 2.4.6-1.2 2.1-2.4 4.2-2.4 3.7 0 5.9 3.7 4.4 7.2C19.5 16.4 12 21 12 21z" />
+      </svg>
+      {count > 0 && <span>{count}</span>}
       <span>{liked ? "좋아요 취소" : "좋아요"}</span>
     </button>
   );

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #1c140c;
   --foreground: #171717;
 }
 
@@ -10,6 +10,12 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-line-seed);
   --font-mono: var(--font-geist-mono);
+  /* 첫 화면(매거진 표지)과 같은 색 */
+  --color-paper: #1c140c;
+  --color-panel: #251a10;
+  --color-ink: #fff4e6;
+  --color-accent: #f2a07b;
+  --color-mast: #f3cd95;
 }
 
 body {
@@ -25,36 +31,52 @@ body {
   transition-timing-function: ease;
 }
 
-/* Article content styles */
+/* Article content styles (짙은 갈색 바탕) */
 .prose-article {
   @apply max-w-none;
+  color: rgba(255, 244, 230, 0.9);
 }
 
 .prose-article h1,
 .prose-article h2,
 .prose-article h3 {
-  @apply font-semibold tracking-tight text-gray-900 mt-8 mb-4;
+  @apply font-semibold tracking-tight mt-8 mb-4;
+  color: #fff4e6;
 }
 
 .prose-article p {
-  @apply text-gray-600;
   margin-bottom: var(--para-spacing, 1rem);
 }
 
 .prose-article a {
-  @apply text-gray-900 underline underline-offset-2 hover:opacity-70;
+  @apply underline underline-offset-2 hover:opacity-70;
+  color: #f2a07b;
+}
+
+.prose-article strong {
+  color: #fff4e6;
 }
 
 .prose-article code {
-  @apply bg-gray-100 px-1.5 py-0.5 rounded text-sm font-mono;
+  @apply px-1.5 py-0.5 rounded text-sm font-mono;
+  background: rgba(255, 244, 230, 0.1);
 }
 
 .prose-article pre {
-  @apply bg-gray-50 border border-gray-100 rounded-xl p-4 overflow-x-auto mb-4;
+  @apply rounded-xl p-4 overflow-x-auto mb-4;
+  background: #251a10;
+  border: 1px solid rgba(255, 244, 230, 0.12);
+}
+
+.prose-article pre code {
+  background: transparent;
+  padding: 0;
 }
 
 .prose-article blockquote {
-  @apply border-l-4 border-gray-200 pl-4 text-gray-500 italic my-4;
+  @apply pl-4 italic my-4;
+  border-left: 3px solid rgba(242, 160, 123, 0.7);
+  color: rgba(255, 244, 230, 0.72);
 }
 
 /* LaTeX block spacing */
@@ -71,7 +93,7 @@ body {
 
 .prose-article th,
 .prose-article td {
-  border: 1px solid #e5e7eb;
+  border: 1px solid rgba(255, 244, 230, 0.18);
   padding: 0.5rem 1rem;
   text-align: center;
 }
@@ -89,11 +111,11 @@ body {
 
 /* 헤더 음영 */
 .prose-article th {
-  background-color: #f9fafb;
+  background-color: #251a10;
   font-weight: 600;
-  color: #374151;
+  color: #fff4e6;
 }
 
 .prose-article td {
-  color: #4b5563;
+  color: rgba(255, 244, 230, 0.82);
 }

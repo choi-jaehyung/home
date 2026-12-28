@@ -93,14 +93,14 @@ export default function CommentSection({ slug }: Props) {
   if (!mounted) return null;
 
   return (
-    <div className="mt-16 pt-12 border-t border-gray-100">
-      <h2 className="text-lg font-semibold text-gray-900 mb-8">
-        댓글 {comments.length > 0 && <span className="text-gray-400 font-normal text-base">({comments.length})</span>}
+    <div className="flex flex-col gap-4 sm:gap-[22px] text-ink">
+      <h2 className="m-0 text-[11px] sm:text-xs font-bold tracking-[0.18em] text-accent">
+        COMMENTS {comments.length > 0 && <span className="text-ink/60">({comments.length})</span>}
       </h2>
 
       {/* Comment Input */}
       {user ? (
-        <div className="mb-10">
+        <div className="p-5 sm:p-7 bg-panel">
           <div className="flex items-center gap-3 mb-4">
             {user.user_metadata?.avatar_url ? (
               <Image
@@ -111,16 +111,16 @@ export default function CommentSection({ slug }: Props) {
                 className="w-8 h-8 rounded-full"
               />
             ) : (
-              <div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-xs font-medium text-gray-500">
+              <div className="w-8 h-8 rounded-full bg-ink/15 flex items-center justify-center text-xs font-bold text-ink/80">
                 {(user.user_metadata?.full_name || user.email || "?")[0].toUpperCase()}
               </div>
             )}
-            <span className="text-sm text-gray-700 font-medium">
+            <span className="text-sm text-ink font-bold">
               {user.user_metadata?.full_name || user.email}
             </span>
             <button
               onClick={logout}
-              className="ml-auto text-xs text-gray-400 hover:text-gray-700 transition-colors"
+              className="ml-auto py-2 text-xs text-ink/60 hover:text-ink transition-colors"
             >
               로그아웃
             </button>
@@ -131,13 +131,14 @@ export default function CommentSection({ slug }: Props) {
               onChange={(e) => setContent(e.target.value)}
               placeholder="댓글을 남겨주세요..."
               rows={3}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-gray-400 resize-none"
+              aria-label="댓글"
+              className="w-full px-4 py-3 bg-paper border border-ink/20 text-sm text-ink placeholder-ink/40 focus:outline-none focus:border-accent resize-none"
             />
             <div className="flex justify-end mt-2">
               <button
                 type="submit"
                 disabled={!content.trim() || loading}
-                className="px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-full hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="min-h-11 px-5 bg-ink text-paper text-sm font-bold rounded-full hover:bg-mast disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 {loading ? "게시 중..." : "게시"}
               </button>
@@ -145,12 +146,12 @@ export default function CommentSection({ slug }: Props) {
           </form>
         </div>
       ) : (
-        <div className="mb-10 p-6 bg-gray-50 rounded-2xl text-center">
-          <p className="text-sm text-gray-500 mb-4">댓글을 남기려면 로그인이 필요합니다.</p>
-          <div className="flex justify-center gap-3">
+        <div className="p-5 sm:p-7 bg-panel flex flex-col sm:flex-row sm:flex-wrap gap-3.5 sm:gap-4 sm:items-center sm:justify-between">
+          <p className="m-0 text-sm sm:text-[15px] text-ink/80">댓글을 남기려면 로그인이 필요합니다.</p>
+          <div className="flex gap-3">
             <button
               onClick={() => login("google")}
-              className="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 bg-white text-sm text-gray-700 font-medium rounded-full hover:border-gray-300 hover:shadow-sm transition-all"
+              className="inline-flex items-center gap-2 min-h-11 px-5 bg-ink text-paper text-sm font-bold rounded-full hover:bg-mast transition-colors"
             >
               <svg className="w-4 h-4" viewBox="0 0 24 24">
                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -158,7 +159,7 @@ export default function CommentSection({ slug }: Props) {
                 <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
                 <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
               </svg>
-              Google
+              Google로 로그인
             </button>
           </div>
         </div>
@@ -166,11 +167,11 @@ export default function CommentSection({ slug }: Props) {
 
       {/* Comment List */}
       {comments.length === 0 ? (
-        <p className="text-sm text-gray-400 text-center py-8">아직 댓글이 없습니다. 첫 번째 댓글을 남겨보세요!</p>
+        <p className="m-0 pt-5 sm:pt-6 text-[13px] sm:text-sm text-ink/60 border-t border-ink/15">아직 댓글이 없습니다. 첫 번째 댓글을 남겨보세요!</p>
       ) : (
-        <div className="space-y-6">
+        <div className="flex flex-col">
           {comments.map((comment) => (
-            <div key={comment.id} className="flex gap-3">
+            <div key={comment.id} className="flex gap-3 py-5 border-t border-ink/15">
               {comment.user_avatar ? (
                 <Image
                   src={comment.user_avatar}
@@ -180,24 +181,24 @@ export default function CommentSection({ slug }: Props) {
                   className="w-9 h-9 rounded-full flex-shrink-0"
                 />
               ) : (
-                <div className="w-9 h-9 rounded-full bg-gray-200 flex items-center justify-center text-sm font-medium text-gray-500 flex-shrink-0">
+                <div className="w-9 h-9 rounded-full bg-ink/15 flex items-center justify-center text-sm font-bold text-ink/80 flex-shrink-0">
                   {comment.user_name[0].toUpperCase()}
                 </div>
               )}
               <div className="flex-1">
                 <div className="flex items-baseline gap-2 mb-1">
-                  <span className="text-sm font-medium text-gray-800">{comment.user_name}</span>
-                  <span className="text-xs text-gray-400">{formatDate(comment.created_at)}</span>
+                  <span className="text-sm font-bold text-ink">{comment.user_name}</span>
+                  <span className="text-xs text-ink/60">{formatDate(comment.created_at)}</span>
                   {user && user.id === comment.user_name && (
                     <button
                       onClick={() => deleteComment(comment.id)}
-                      className="ml-auto text-xs text-gray-300 hover:text-red-400 transition-colors"
+                      className="ml-auto text-xs text-ink/50 hover:text-accent transition-colors"
                     >
                       삭제
                     </button>
                   )}
                 </div>
-                <p className="text-sm text-gray-700 leading-relaxed whitespace-pre-wrap">
+                <p className="m-0 text-sm text-ink/85 leading-relaxed whitespace-pre-wrap">
                   {comment.content}
                 </p>
               </div>
