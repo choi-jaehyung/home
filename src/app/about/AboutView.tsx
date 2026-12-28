@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ABOUT, type Lang } from "./content";
@@ -69,56 +68,32 @@ export default function AboutView({ lang }: { lang: Lang }) {
   return (
     <div lang={lang} className="bg-paper text-ink">
       {/* ── Hero ── */}
-      <section className="max-w-[1200px] mx-auto sm:px-10 sm:pt-[72px] sm:pb-[72px] flex flex-col-reverse sm:flex-row sm:flex-wrap gap-0 sm:gap-14 items-stretch">
-        <div className="px-5 sm:px-0 pt-5 sm:pt-0 pb-10 sm:pb-0 sm:flex-[999_1_560px] min-w-0 flex flex-col justify-end gap-3.5 sm:gap-[18px]">
-          <div className="hidden sm:flex items-center justify-between gap-4">
-            <Label>ABOUT</Label>
-            <LangNav lang={lang} />
-          </div>
-          <h1 className="hidden sm:flex m-0 items-baseline flex-wrap gap-x-5 gap-y-1 font-bold tracking-[-0.05em] leading-none">
-            <span className={`text-[112px] text-mast ${NAME_SHADOW}`}>{c.name}</span>
-            <span className="text-[34px] font-extralight tracking-[-0.02em]">{c.altName}</span>
-          </h1>
-          <h1 className="sr-only sm:hidden">{c.name} {c.altName}</h1>
-          <div className="sm:hidden">
-            <LangNav lang={lang} />
-          </div>
-          <p className="m-0 sm:mt-1.5 text-[11px] sm:text-xs font-bold tracking-[0.16em] uppercase text-ink/70">CFO, Finance, Web3</p>
-          <p className="m-0 text-[21px] sm:text-[26px] font-bold leading-[1.4] tracking-[-0.02em]">
-            {c.careerLine[0]}
-            <br />
-            {c.careerLine[1]}
-          </p>
-          <p className="m-0 max-w-[640px] text-[15px] sm:text-[17px] leading-[1.8] text-ink/80">{c.intro}</p>
-          <div className="flex gap-5 sm:gap-[22px] sm:mt-2.5 text-[13px] sm:text-sm font-bold">
-            <a href="#career" className="py-2 sm:py-0 hover:underline underline-offset-4">{c.toCareer}</a>
-            <a href="#contact" className="py-2 sm:py-0 hover:underline underline-offset-4">{c.toContact}</a>
-          </div>
+      <section className="max-w-[1200px] mx-auto px-5 sm:px-10 pt-10 sm:pt-[72px] pb-10 sm:pb-[72px] flex flex-col gap-3.5 sm:gap-[18px]">
+        <div className="flex items-center justify-between gap-4 flex-wrap">
+          <Label>ABOUT</Label>
+          <LangNav lang={lang} />
         </div>
-        <div className="relative h-[460px] sm:h-auto sm:min-h-[520px] sm:flex-[1_1_340px] min-w-0 overflow-hidden sm:shadow-[0_18px_40px_rgba(0,0,0,0.45)]">
-          <Image
-            src="/images/cover/study.webp"
-            alt={c.photoAlt}
-            fill
-            priority
-            sizes="(max-width: 640px) 100vw, 420px"
-            className="object-cover object-[52%_20%] sm:object-[52%_18%]"
-          />
-          <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(28,20,12,0)_45%,rgba(28,20,12,0.85)_85%,#1c140c_100%)] sm:bg-[linear-gradient(180deg,rgba(18,12,6,0)_55%,rgba(18,12,6,0.7)_100%)]" />
-          <div className="sm:hidden absolute left-5 right-5 bottom-[18px] flex flex-col gap-1.5">
-            <Label>ABOUT</Label>
-            <p className="m-0 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-bold tracking-[-0.05em] leading-none" aria-hidden="true">
-              <span className={`text-[72px] text-mast ${NAME_SHADOW}`}>{c.name}</span>
-              <span className="text-[22px] font-extralight tracking-[-0.02em]">{c.altName}</span>
-            </p>
-          </div>
+        <h1 className="m-0 flex items-baseline flex-wrap gap-x-3 sm:gap-x-5 gap-y-1 font-bold tracking-[-0.05em] leading-none">
+          <span className={`text-[72px] sm:text-[112px] text-mast ${NAME_SHADOW}`}>{c.name}</span>
+          <span className="text-[22px] sm:text-[34px] font-extralight tracking-[-0.02em]">{c.altName}</span>
+        </h1>
+        <p className="m-0 sm:mt-1.5 text-[11px] sm:text-xs font-bold tracking-[0.16em] uppercase text-ink/70">CFO, Finance, Web3</p>
+        <p className="m-0 text-[21px] sm:text-[26px] font-bold leading-[1.4] tracking-[-0.02em]">
+          {c.careerLine[0]}
+          <br />
+          {c.careerLine[1]}
+        </p>
+        <p className="m-0 max-w-[760px] text-[15px] sm:text-[17px] leading-[1.8] text-ink/80">{c.intro}</p>
+        <div className="flex gap-5 sm:gap-[22px] sm:mt-2.5 text-[13px] sm:text-sm font-bold">
+          <a href="#career" className="py-2 sm:py-0 hover:underline underline-offset-4">{c.toCareer}</a>
+          <a href="#contact" className="py-2 sm:py-0 hover:underline underline-offset-4">{c.toContact}</a>
         </div>
       </section>
 
       <div className="max-w-[1200px] mx-auto px-5 sm:px-10">
         {/* ── At a glance ── */}
         <section aria-label={c.glanceLabel} className="pb-11 sm:pb-[88px]">
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-x-[18px] gap-y-5 sm:gap-8">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-[18px] gap-y-5 sm:gap-8">
             {c.glance.map((g) => (
               <div key={g.label} className="flex flex-col gap-1.5 sm:gap-2.5 pt-3.5 sm:pt-[22px] border-t border-ink/20">
                 <span className="flex items-baseline gap-1">

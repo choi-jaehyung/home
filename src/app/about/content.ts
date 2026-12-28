@@ -28,7 +28,6 @@ export type AboutContent = {
   description: string;
   careerLine: [string, string];
   intro: string;
-  photoAlt: string;
   toCareer: string;
   toContact: string;
   glanceLabel: string;
@@ -52,17 +51,15 @@ export const ABOUT: Record<Lang, AboutContent> = {
     name: "최재형",
     altName: "Jaehyung Choi",
     title: "소개",
-    description: "재무전문가 21년, 제조업에서 IT 그리고 금융업까지. 최재형의 경력, 전문성, 연락처",
-    careerLine: ["재무전문가 21년,", "제조업에서 IT 그리고 금융업까지"],
+    description: "재무전문가 22년, 제조업에서 IT 그리고 금융업까지. 최재형의 경력, 전문성, 연락처",
+    careerLine: ["재무전문가 22년,", "제조업에서 IT 그리고 금융업까지"],
     intro:
-      "삼성전자, NAVER, LINE 그룹에서 21년간 재무를 다뤄왔습니다. LINE에서는 모바일 결제 LINE Pay, 가상자산 거래소 LINE Xenesis, Web3 기업 LINE NEXT 세 신설 법인의 CFO를 맡아 금융 라이선스 취득과 서비스 출시부터 결산과 감사, 자금, 경영계획, 내부통제, 투자 유치까지 규제 산업 신사업의 재무 체계를 처음부터 설계하고 운영해 왔습니다. 일본에서 10년을 일하며 한국어, 일본어, 영어로 규제당국, 감사법인, 투자자와 직접 소통해 왔습니다. 2027년 1월부터는 넥스트증권에서 일합니다.",
-    photoAlt: "책장이 벽을 채운 서재에서 책상에 기대 선 최재형",
+      "삼성전자, Naver, LINE에서 22년간 재무 역량을 키워왔고, 27년부터는 넥스트증권에서 CFO로써 새로운 업무를 시작합니다. 삼성전자에서는 원가관리, Naver에서는 예산, 재무회계, 자금, LINE에서는 연결회계 및 신사업 자회사의 CFO를 맡아 큰 규모의 투자유치를 리드하기도 하였습니다. 일본에서 10년간 거주하며 한국어, 일본어, 영어로 규제당국, 감사법인, 투자자와 소통해 왔습니다.",
     toCareer: "경력 보기 →",
     toContact: "연락하기 →",
     glanceLabel: "한눈에 보기",
     glance: [
-      { num: "21", unit: "년", label: "재무 경력" },
-      { num: "3", unit: "곳", label: "신설 법인 CFO" },
+      { num: "22", unit: "년", label: "재무 경력" },
       { num: "3", unit: "개국", label: "결제 라이선스 취득" },
       { num: "1,800", unit: "억 원", label: "투자 유치 딜 리드" },
       { num: "10", unit: "년", label: "일본 주재" },
@@ -81,7 +78,7 @@ export const ABOUT: Record<Lang, AboutContent> = {
       { title: "신사업 재무기획", desc: "3개 신설 법인의 출범 단계 사업계획과 사업성 검토, 제약 요인을 미리 짚은 실행 대안 제시" },
       { title: "거래와 정산 구조", desc: "결제 서비스의 가맹점 정산과 이용자 자금 보전, 거래소 고객자산 분별관리 설계" },
       { title: "자금과 유동성", desc: "기업자금관리사. 해외 자회사 자금 조달과 글로벌 자회사 간 자금운영 프로세스 정립" },
-      { title: "재무 시스템", desc: "일본 자회사(현 LINE)에 본사 재무와 빌링 시스템 도입, 신규 사업마다 초기 재무 시스템 구축" },
+      { title: "재무 시스템", desc: "일본 법인 LINE에 Naver의 재무 및 빌링 시스템 도입, 신규 사업의 초기 재무 시스템 구축" },
       { title: "AI 활용", desc: "리포팅, 기안 작성 같은 반복 업무의 AI 자동화, 개인 프로젝트 앱 MD Cast와 Lexi 출시" },
       { title: "외국어 커뮤니케이션", desc: "일본어로 정부 대관과 감사법인 협의, 영어로 미국과 싱가포르 자회사 설립 업무 수행" },
     ],
@@ -199,17 +196,15 @@ export const ABOUT: Record<Lang, AboutContent> = {
     name: "Jaehyung Choi",
     altName: "최재형",
     title: "About",
-    description: "21 years in finance, from manufacturing to IT and financial services. Career, expertise and contact of Jaehyung Choi",
-    careerLine: ["21 years in finance,", "from manufacturing to IT and financial services"],
+    description: "22 years in finance, from manufacturing to IT and financial services. Career, expertise and contact of Jaehyung Choi",
+    careerLine: ["22 years in finance,", "from manufacturing to IT and financial services"],
     intro:
-      "I have spent 21 years in finance at Samsung Electronics, NAVER and the LINE group. At LINE, I served as CFO of three newly founded companies: the mobile payment service LINE Pay, the crypto exchange LINE Xenesis and the Web3 company LINE NEXT. From securing financial licenses and launching services to closing and audit, treasury, business planning, internal control and fundraising, I designed and ran the finance function of new businesses in regulated industries from the ground up. Having worked in Japan for ten years, I work directly with regulators, auditors and investors in Korean, Japanese and English. From January 2027, I am with Next Securities.",
-    photoAlt: "Jaehyung Choi leaning on a desk in a study lined with bookshelves",
+      "I have built my finance career over 22 years at Samsung Electronics, Naver and LINE, and from 2027 I begin new work as CFO of Next Securities. I handled cost management at Samsung Electronics; budgeting, financial accounting and treasury at Naver; and at LINE, consolidated accounting and the CFO role at new business subsidiaries, where I also led large fundraising rounds. Having lived in Japan for ten years, I have worked with regulators, auditors and investors in Korean, Japanese and English.",
     toCareer: "See career →",
     toContact: "Get in touch →",
     glanceLabel: "At a glance",
     glance: [
-      { num: "21", unit: "yrs", label: "in finance" },
-      { num: "3", unit: "", label: "new companies as CFO" },
+      { num: "22", unit: "yrs", label: "in finance" },
       { num: "3", unit: "", label: "countries of payment licenses" },
       { num: "₩180", unit: "B", label: "fundraising led as deal lead" },
       { num: "10", unit: "yrs", label: "based in Japan" },
@@ -228,7 +223,7 @@ export const ABOUT: Record<Lang, AboutContent> = {
       { title: "New business finance", desc: "Business plans and feasibility reviews for three new companies, with workable options that address constraints early" },
       { title: "Transactions and settlement", desc: "Merchant settlement and user fund protection for payments, and segregation of customer assets at an exchange" },
       { title: "Treasury and liquidity", desc: "Certified Treasury Manager. Funding for overseas subsidiaries and cash management across global subsidiaries" },
-      { title: "Finance systems", desc: "Brought HQ finance and billing systems to the Japanese subsidiary (now LINE), and built early finance systems for each new business" },
+      { title: "Finance systems", desc: "Brought Naver’s finance and billing systems to LINE in Japan, and built early finance systems for new businesses" },
       { title: "Using AI", desc: "Automated recurring work such as reporting and approval drafts with AI, and released personal apps MD Cast and Lexi" },
       { title: "Working across languages", desc: "Government relations and audit discussions in Japanese, and subsidiary setups in the US and Singapore in English" },
     ],
@@ -346,17 +341,15 @@ export const ABOUT: Record<Lang, AboutContent> = {
     name: "崔在亨",
     altName: "Jaehyung Choi",
     title: "プロフィール",
-    description: "財務一筋21年、製造業からIT、そして金融業まで。崔在亨の経歴、専門分野、連絡先",
-    careerLine: ["財務一筋21年、", "製造業からIT、そして金融業まで"],
+    description: "財務一筋22年、製造業からIT、そして金融業まで。崔在亨の経歴、専門分野、連絡先",
+    careerLine: ["財務一筋22年、", "製造業からIT、そして金融業まで"],
     intro:
-      "Samsung電子、NAVER、LINEグループで21年間、財務に携わってきました。LINEではモバイル決済のLINE Pay、暗号資産取引所のLINE Xenesis、Web3企業のLINE NEXTという3つの新設法人のCFOを務め、金融ライセンスの取得とサービスのローンチから決算と監査、資金、経営計画、内部統制、資金調達まで、規制産業における新規事業の財務体制をゼロから設計し運営してきました。日本で10年間働き、韓国語、日本語、英語で規制当局、監査法人、投資家と直接やり取りしてきました。2027年1月からはネクスト証券に勤めています。",
-    photoAlt: "本棚が壁一面に並ぶ書斎で机にもたれる崔在亨",
+      "Samsung電子、Naver、LINEで22年間財務の力を磨いてきました。2027年からはネクスト証券のCFOとして新たな仕事を始めます。Samsung電子では原価管理、Naverでは予算、財務会計、資金、LINEでは連結会計と新規事業子会社のCFOを担い、大型の資金調達をリードしたこともあります。日本で10年間暮らし、韓国語、日本語、英語で規制当局、監査法人、投資家とやり取りしてきました。",
     toCareer: "経歴を見る →",
     toContact: "連絡する →",
     glanceLabel: "ひと目で",
     glance: [
-      { num: "21", unit: "年", label: "財務キャリア" },
-      { num: "3", unit: "社", label: "新設法人のCFO" },
+      { num: "22", unit: "年", label: "財務キャリア" },
       { num: "3", unit: "か国", label: "決済ライセンス取得" },
       { num: "1,800", unit: "億ウォン", label: "資金調達をディールリード" },
       { num: "10", unit: "年", label: "日本駐在" },
@@ -375,7 +368,7 @@ export const ABOUT: Record<Lang, AboutContent> = {
       { title: "新規事業の財務企画", desc: "3つの新設法人の立ち上げ期の事業計画と事業性検討、制約を先回りした実行案の提示" },
       { title: "取引と精算の仕組み", desc: "決済サービスの加盟店精算と利用者資金の保全、取引所の顧客資産の分別管理の設計" },
       { title: "資金と流動性", desc: "企業資金管理士。海外子会社の資金調達とグローバル子会社間の資金運用プロセスの確立" },
-      { title: "財務システム", desc: "日本子会社(現LINE)に本社の財務と課金システムを導入、新規事業ごとに初期の財務システムを構築" },
+      { title: "財務システム", desc: "日本法人LINEにNaverの財務と課金システムを導入、新規事業の初期の財務システムを構築" },
       { title: "AIの活用", desc: "レポーティングや稟議作成など定型業務のAI自動化、個人プロジェクトのアプリMD CastとLexiをリリース" },
       { title: "多言語のコミュニケーション", desc: "日本語で行政対応と監査法人との協議、英語で米国とシンガポールの子会社設立業務を担当" },
     ],
