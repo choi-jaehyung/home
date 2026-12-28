@@ -12,7 +12,7 @@ type Photo = {
 };
 
 const TITLE = "최재형 Jaehyung Choi — CFO, Finance, Web3";
-const DESCRIPTION = "재무전문가 21년, 제조업에서 IT 그리고 금융업까지";
+const DESCRIPTION = "재무전문가 22년, 제조업에서 IT 그리고 금융업까지";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -128,7 +128,7 @@ export default async function HomePage() {
           )}
           <Link href="/about#career" className={styles.career}>
             <span className={styles.metaCaps}>Career</span>
-            재무전문가 21년, 제조업에서 IT 그리고 금융업까지
+            재무전문가 22년, 제조업에서 IT 그리고 금융업까지
           </Link>
         </div>
       </div>
@@ -139,7 +139,7 @@ export default async function HomePage() {
           <Link href="/about#career">
             <span className={styles.metaCaps}>Career</span>
             <span className={styles.careerText}>
-              재무전문가 21년,
+              재무전문가 22년,
               <br />
               제조업에서 IT 그리고 금융업까지
             </span>

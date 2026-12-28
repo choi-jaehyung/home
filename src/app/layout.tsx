@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     template: "%s | 최재형 Jaehyung Choi",
     default: "최재형 Jaehyung Choi — CFO, Finance, Web3",
   },
-  description: "재무전문가 21년, 제조업에서 IT 그리고 금융업까지",
+  description: "재무전문가 22년, 제조업에서 IT 그리고 금융업까지",
   openGraph: {
     siteName: "최재형 Jaehyung Choi",
     type: "website",
