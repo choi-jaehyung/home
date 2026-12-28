@@ -39,7 +39,7 @@ const lineSeed = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://roarion.me"),
+  metadataBase: new URL("https://www.roarion.me"),
   title: {
     template: "%s | 최재형 Jaehyung Choi",
     default: "최재형 Jaehyung Choi — CFO, Finance, Web3",

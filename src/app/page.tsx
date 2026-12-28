@@ -17,7 +17,7 @@ const DESCRIPTION = "재무전문가 22년, 제조업에서 IT 그리고 금융�
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  openGraph: { title: TITLE, description: DESCRIPTION, url: "https://roarion.me" },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: "https://www.roarion.me" },
 };
 
 const formatDate = formatDotDate;

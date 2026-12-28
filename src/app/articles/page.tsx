@@ -15,7 +15,7 @@ const DESCRIPTION = "최재형의 글 모음. 생각과 독서, 그리고 금융
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  openGraph: { title: TITLE, description: DESCRIPTION, url: "https://roarion.me/articles" },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: "https://www.roarion.me/articles" },
 };
 
 function isExternal(src: string) {

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getPostsByLocale } from "@/lib/posts";
 
-const BASE_URL = "https://roarion.me";
+const BASE_URL = "https://www.roarion.me";
 
 const STATIC_PAGES = [
   { path: "", priority: 1.0, changeFrequency: "weekly" as const },

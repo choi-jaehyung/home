@@ -64,7 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: post.title,
       description: post.description,
-      url: `https://roarion.me/articles/${slug}`,
+      url: `https://www.roarion.me/articles/${slug}`,
       type: "article",
       publishedTime: post.date,
       images: [{ url: ogImage }],
