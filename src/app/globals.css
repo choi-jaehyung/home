@@ -10,6 +10,12 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-line-seed);
   --font-mono: var(--font-geist-mono);
+  /* 첫 화면(매거진 표지)과 같은 색 */
+  --color-paper: #1c140c;
+  --color-panel: #251a10;
+  --color-ink: #fff4e6;
+  --color-accent: #f2a07b;
+  --color-mast: #f3cd95;
 }
 
 body {
