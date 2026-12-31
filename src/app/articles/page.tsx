@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { formatDotDate, getPostsByLocale, isListedPost, type Post } from "@/lib/posts";
+import { formatDotDate, getPostsByLocale, type Post } from "@/lib/posts";
 import TagFilter from "@/components/TagFilter";
 
 type Props = {
@@ -40,7 +40,7 @@ function Thumb({ post, className }: { post: Post; className: string }) {
 export default async function ArticlesPage({ searchParams }: Props) {
   const { tag } = await searchParams;
 
-  const posts = getPostsByLocale("ko").filter(isListedPost);
+  const posts = getPostsByLocale("ko");
   const tags = Array.from(new Set(posts.flatMap((p) => p.tags)));
   const featured = tag ? undefined : posts.find((p) => p.image) ?? posts[0];
   const filtered = (tag ? posts.filter((p) => p.tags.includes(tag)) : posts).filter((p) => p !== featured);

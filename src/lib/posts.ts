@@ -154,13 +154,6 @@ export function getAllTags(locale: string): string[] {
   return Array.from(tagSet);
 }
 
-// 삭제 예정이라 목록과 표지에 올리지 않는 글 (주소로는 계속 열림)
-const HIDDEN_SLUGS = ["권한과 책임"];
-
-export function isListedPost(post: Post): boolean {
-  return !HIDDEN_SLUGS.includes(post.slug.normalize("NFC"));
-}
-
 export function formatDotDate(date: string): string {
   return new Date(date).toISOString().slice(0, 10).replaceAll("-", ".");
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { formatDotDate, getPost, getPostsByLocale, isListedPost, renderMarkdown } from "@/lib/posts";
+import { formatDotDate, getPost, getPostsByLocale, renderMarkdown } from "@/lib/posts";
 import LikeButton from "@/components/LikeButton";
 import CommentSection from "@/components/CommentSection";
 
@@ -87,7 +87,7 @@ export default async function ArticlePage({ params }: Props) {
   const contentHtml = await renderMarkdown(post.content);
   const heroImage = post.image || DEFAULT_HERO_IMAGE;
   const more = getPostsByLocale("ko")
-    .filter((p) => isListedPost(p) && p.slug !== post.slug)
+    .filter((p) => p.slug !== post.slug)
     .slice(0, 3);
 
   return (

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { formatDotDate, getPostsByLocale, isListedPost } from "@/lib/posts";
+import { formatDotDate, getPostsByLocale } from "@/lib/posts";
 import { createServerSupabaseClient } from "@/lib/supabase-server";
 import styles from "./Cover.module.css";
 
@@ -35,9 +35,7 @@ async function getRecentPhotos(): Promise<Photo[]> {
 }
 
 export default async function HomePage() {
-  const posts = getPostsByLocale("ko")
-    .filter(isListedPost)
-    .slice(0, 4);
+  const posts = getPostsByLocale("ko").slice(0, 4);
   const photos = await getRecentPhotos();
   const latest = posts[0];
 
