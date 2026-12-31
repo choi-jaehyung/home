@@ -187,8 +187,8 @@ export const ABOUT: Record<Lang, AboutContent> = {
     cert: "기업자금관리사 (한국CFO협회)",
     languages: [
       { name: "한국어", level: "모국어" },
-      { name: "일본어", level: "원어민 수준 (JLPT N1)" },
-      { name: "영어", level: "비즈니스 유창 (TOEIC 950)" },
+      { name: "일본어", level: "원어민 수준" },
+      { name: "영어", level: "비즈니스 유창" },
     ],
   },
 
@@ -332,8 +332,8 @@ export const ABOUT: Record<Lang, AboutContent> = {
     cert: "Certified Treasury Manager (Korea CFO Association)",
     languages: [
       { name: "Korean", level: "Native" },
-      { name: "Japanese", level: "Near native (JLPT N1)" },
-      { name: "English", level: "Fluent for business (TOEIC 950)" },
+      { name: "Japanese", level: "Near native" },
+      { name: "English", level: "Fluent for business" },
     ],
   },
 
@@ -477,8 +477,8 @@ export const ABOUT: Record<Lang, AboutContent> = {
     cert: "企業資金管理士(韓国CFO協会)",
     languages: [
       { name: "韓国語", level: "母語" },
-      { name: "日本語", level: "ネイティブレベル(JLPT N1)" },
-      { name: "英語", level: "ビジネスで流暢(TOEIC 950)" },
+      { name: "日本語", level: "ネイティブレベル" },
+      { name: "英語", level: "ビジネスで流暢" },
     ],
   },
 };
