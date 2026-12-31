@@ -180,7 +180,7 @@ export const ABOUT: Record<Lang, AboutContent> = {
       },
     ],
     education: [
-      { year: "2025", school: "서울대학교", desc: "경영전문대학원 과정 수료 (비학위), 재무 전략과 기업가치평가" },
+      { year: "2025", school: "서울대학교", desc: "경영전문대학원 과정 수료" },
       { year: "2005", school: "연세대학교", desc: "경영학 학사, Yonsei Venture 회장 역임" },
     ],
     certLabel: "자격",
@@ -325,7 +325,7 @@ export const ABOUT: Record<Lang, AboutContent> = {
       },
     ],
     education: [
-      { year: "2025", school: "Seoul National University", desc: "Graduate School of Business executive course (non-degree), finance strategy and corporate valuation" },
+      { year: "2025", school: "Seoul National University", desc: "Completed a course at the Graduate School of Business" },
       { year: "2005", school: "Yonsei University", desc: "BBA in Business Administration, president of Yonsei Venture" },
     ],
     certLabel: "Certificate",
@@ -470,7 +470,7 @@ export const ABOUT: Record<Lang, AboutContent> = {
       },
     ],
     education: [
-      { year: "2025", school: "ソウル大学校", desc: "経営専門大学院課程修了(学位なし)、財務戦略と企業価値評価" },
+      { year: "2025", school: "ソウル大学校", desc: "経営専門大学院課程修了" },
       { year: "2005", school: "延世大学校", desc: "経営学士、Yonsei Venture会長" },
     ],
     certLabel: "資格",
